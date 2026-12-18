@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 import fitz
 import requests
+from time import monotonic
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import GroupShuffleSplit
@@ -75,12 +76,15 @@ def github_files(url,token='',extensions=None):
     extensions=extensions or ('.py','.ipynb','.pdf','.md','.txt')
     owner,repo=normalize_github_url(url); headers={'Accept':'application/vnd.github+json'}
     if token.strip(): headers['Authorization']='Bearer '+token.strip()
-    with requests.get(f'https://api.github.com/repos/{owner}/{repo}/zipball',headers=headers,timeout=(15,90),stream=True) as r:
+    started=monotonic()
+    with requests.get(f'https://api.github.com/repos/{owner}/{repo}/zipball',headers=headers,timeout=(8,25),stream=True) as r:
         if r.status_code==401: raise ValueError('GitHub token invalid or expired (401)')
         if r.status_code==404: raise ValueError('Repository not found or access denied (404)')
         if r.status_code in (403,429): raise ValueError('GitHub access restricted or rate limit reached')
         r.raise_for_status(); buf=io.BytesIO()
         for chunk in r.iter_content(65536):
+            if monotonic()-started>90:
+                raise requests.Timeout('Repository download took too long')
             buf.write(chunk)
             if buf.tell()>150_000_000: raise ValueError('Repository archive exceeds 150 MB')
     with zipfile.ZipFile(buf) as z:

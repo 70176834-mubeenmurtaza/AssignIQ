@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" aria-hidden="true" fill="none">
+<style>
+.iq-cap {filter:drop-shadow(0 6px 11px #69eaff55);animation:iq-float 6s ease-in-out infinite;}
+@keyframes iq-float {50% {transform:translateY(-6px)}}
+@keyframes iq-orbit {to {stroke-dashoffset:-100;}}
+.iq-orbit {animation:iq-orbit 10s linear infinite;}
+@media(prefers-reduced-motion:reduce){.iq-cap,.iq-orbit{animation:none}}
+</style>
+<style>
+.meteor,.wave {opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .meteor {animation:shoot 7s ease-in infinite}
+  .meteor.second {animation-delay:-3.4s}
+  @keyframes shoot {
+    0% {transform:translate(85px,-39px);opacity:0}
+    5% {opacity:1}
+    19%,100% {transform:translate(-145px,67px);opacity:0}
+  }
+  .wave {transform-origin:290px 180px;animation:ripple 4s ease-out infinite}
+  .wave.second {animation-delay:-2s}
+  @keyframes ripple {
+    0% {transform:scale(.5)}
+    25% {opacity:.65}
+    100% {transform:scale(1.5);opacity:0}
+  }
+  .stars {animation:twinkle 3s ease-in-out infinite}
+  @keyframes twinkle {50% {opacity:.35}}
+}
+</style>
+<defs>
+<linearGradient id="tail"><stop stop-color="#eaffff"/><stop offset="1" stop-color="#76cbff" stop-opacity="0"/></linearGradient>
+<linearGradient id="iq-edge"><stop stop-color="#99ffff"/><stop offset=".5" stop-color="#55bcff"/><stop offset="1" stop-color="#c694ff"/></linearGradient>
+<linearGradient id="iq-top" x2=".85" y2="1"><stop stop-color="#73ffff"/><stop offset=".35" stop-color="#218bec"/><stop offset=".72" stop-color="#4045bb"/><stop offset="1" stop-color="#c487ff"/></linearGradient>
+<linearGradient id="iq-glass"><stop stop-color="#42cfff"/><stop offset=".13" stop-color="#0e568e"/><stop offset=".48" stop-color="#112e70"/><stop offset=".78" stop-color="#322582"/><stop offset="1" stop-color="#9274ff"/></linearGradient>
+<path id="iq-base" d="M171 163L284 122Q290 120 296 122L409 163Q415 166 409 169L296 210Q290 212 284 210L171 169Q165 166 171 163Z"/>
+<pattern id="iq-dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#badbff" opacity=".32"/></pattern>
+</defs>
+<rect width="520" height="240" fill="url(#iq-dots)"/>
+<g stroke="url(#tail)" stroke-width="2" stroke-linecap="round">
+ <path class="meteor" d="M132 61l84 -39"/>
+ <path class="meteor second" d="M433 85l84 -39"/>
+</g>
+<g stroke="url(#iq-edge)" stroke-width="1.5">
+ <ellipse class="wave" cx="290" cy="180" rx="145" ry="39"/>
+ <ellipse class="wave second" cx="290" cy="180" rx="145" ry="39"/>
+</g>
+<g stroke="url(#iq-edge)" stroke-width="1.2">
+<ellipse cx="290" cy="123" rx="213" ry="69" transform="rotate(-14 290 123)" opacity=".4"/>
+<ellipse cx="290" cy="123" rx="184" ry="83" transform="rotate(15 290 123)" opacity=".22"/>
+<ellipse class="iq-orbit" cx="290" cy="123" rx="213" ry="69" transform="rotate(-14 290 123)" pathLength="100" stroke="#a3ffff" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 98"/>
+<use href="#iq-base" y="17" opacity=".38"/>
+<use href="#iq-base" y="9" opacity=".7" fill="#222e87"/>
+<use href="#iq-base" fill="url(#iq-top)" fill-opacity=".45"/>
+</g>
+<g class="iq-cap" stroke="url(#iq-edge)" stroke-width="1.5" stroke-linejoin="round">
+<path d="M216 89V141Q290 196 364 141V89Z" fill="url(#iq-glass)"/>
+<path d="M216 134Q290 189 364 134" opacity=".65"/>
+<path d="M155 77V86L290 141 425 86V77" fill="url(#iq-glass)"/>
+<path d="M155 77L290 25 425 77 290 131Z" fill="url(#iq-top)" stroke-width="2"/>
+<path d="M173 77L290 32 407 77 290 124Z" opacity=".55"/>
+<path d="M290 77L389 87V139" stroke="#a5fff9" stroke-width="3"/>
+<ellipse cx="290" cy="76" rx="10" ry="5" fill="#c3ffff"/>
+<path d="M389 133L382 164Q389 169 396 164Z" fill="#42dfec"/>
+<circle cx="389" cy="134" r="5" fill="white"/>
+</g>
+<g class="stars" fill="#bbffff"><circle cx="102" cy="145" r="3"/><circle cx="462" cy="52" r="3"/>
+<path d="M131 36l3 10 10 3-10 3-3 10-3-10-10-3 10-3ZM447 144l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/></g>
+</svg>

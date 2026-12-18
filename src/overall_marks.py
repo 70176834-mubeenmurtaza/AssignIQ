@@ -12,7 +12,7 @@ def overall_marks(results):
         valid = pd.DataFrame({'task':tasks,'score':scores})
         valid = valid[valid.task.isin(TASKS) & valid.score.between(0,10)].drop_duplicates('task')
         n = len(valid)
-        bonus = 5 if n == 9 else 0
         base = round(float(valid.score.mean()),2) if n >= 3 else None
+        bonus = 5 if n == 9 or (base is not None and base >= 8) else 0
         rows.append(dict(student_id=sid, student_name=group.student_name.iloc[0], tasks_scored=n, base_marks=base, bonus_marks=bonus, overall_marks=round(base+bonus,2) if base is not None else None, maximum_marks=10+bonus, grading_status='Provisional - teacher review' if n>=3 else 'Incomplete / review: fewer than 3 scored tasks'))
     return pd.DataFrame(rows, columns=columns)

@@ -6,15 +6,20 @@ from src.ml_engine import github_files
 from src.excel_reader import load_student_sheet
 
 def render():
-    st.subheader('Universal assignment evaluation')
-    st.caption('Any subject with readable written requirements and submission evidence. AI rubric scores are provisional; the legacy Random Forest is not used in this mode.')
-    key=st.text_input('Gemini API key',type='password',key='u_key') or os.getenv('GEMINI_API_KEY','')
-    model=st.text_input('Gemini model',value=os.getenv('GEMINI_MODEL','gemini-3.5-flash-lite'),key='u_model')
-    token=st.text_input('GitHub token',type='password',key='u_token') or os.getenv('GITHUB_TOKEN','')
+    st.subheader('Build your grading rubric', anchor=False)
+    st.caption('Upload the assignment brief and set the total marks. You can edit each criterion before grading.')
+    documents, scoring = st.columns([2, 1])
+    with documents:
+        specs = st.file_uploader(':material/description: Assignment brief or rubric', type=['pdf','docx','txt','md'], accept_multiple_files=True, key='u_specs')
+    with scoring, st.container(key='marks'):
+        total = st.number_input(':material/flag: Total marks', min_value=1., max_value=1000., value=10.)
+        st.caption('Rubric weights scale to this total.')
+    with st.expander('GitHub and Gemini settings', icon=':material/tune:'):
+        key=st.text_input('Gemini API key',value=os.getenv('GEMINI_API_KEY',''),type='password',key='u_key')
+        model=st.text_input('Gemini model',value=os.getenv('GEMINI_MODEL','gemini-3.5-flash-lite'),key='u_model')
+        token=st.text_input('GitHub token',value=os.getenv('GITHUB_TOKEN',''),type='password',key='u_token')
     consent=st.checkbox('I have permission to send assignment and submission excerpts to Google for grading.',key='u_consent')
-    specs=st.file_uploader('Assignment instructions / rubric',type=['pdf','docx','txt','md'],accept_multiple_files=True,key='u_specs')
-    total=st.number_input('Total assignment marks',min_value=1.,max_value=1000.,value=10.)
-    if st.button('Generate rubric',key='u_generate'):
+    if st.button('Generate rubric',key='u_generate',type='primary',icon=':material/auto_awesome:'):
         try:
             if not consent or not key or not specs: raise ValueError('Provide requirements, API key and permission.')
             docs=[{'name':x.name,'text':read_document(x.name,x.getvalue())} for x in specs]
@@ -22,6 +27,7 @@ def render():
             st.session_state.u_rubric=rubric(key,model,docs); st.session_state.pop('u_results',None); st.session_state.pop('u_editor',None)
         except Exception as e: st.error(str(e))
     if 'u_rubric' not in st.session_state: return
+    st.subheader('Review your rubric', anchor=False)
     st.caption('Review and edit the rubric before grading. Weights are normalized to the total marks.')
     edited=st.data_editor(st.session_state.u_rubric,num_rows='dynamic',key='u_editor')
     mode=st.radio('Submission source',['Bulk GitHub Excel','Individual files'],horizontal=True)
