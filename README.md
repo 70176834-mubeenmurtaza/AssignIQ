@@ -1,6 +1,8 @@
 <a name="top"></a>
 <div align="center">
-  <a href="https://assigniq-phi.vercel.app/"><img src="docs/screenshots/intro.png" width="480" alt="AssignIQ — AI-powered assignment evaluation"></a>
+  <a href="https://assigniq-phi.vercel.app/">
+  <img src="assets/assigniq-logo.png" width="200" alt="AssignIQ Logo">
+</a>
   <h1>AssignIQ — AI Assignment Evaluator</h1>
   <p><strong>AI-assisted grading. Teacher-led decisions.</strong></p>
   <p>
