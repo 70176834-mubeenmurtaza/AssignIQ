@@ -1,0 +1,13 @@
+streamlit>=1.40,<2
+pandas>=2,<3
+numpy>=1.24,<3
+scikit-learn==1.8.0
+joblib
+PyMuPDF
+requests
+openpyxl
+pypdf
+python-dotenv
+
+google-genai
+python-docx

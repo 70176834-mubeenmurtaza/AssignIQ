@@ -1,0 +1,4 @@
+# AssignIQ
+Private deployment package: no original student Excel, repository cache, labels or credentials.
+Upload the contents of this folder to a private GitHub repository. On Streamlit Community Cloud choose app.py and Python 3.12 or 3.13. Keep app private; invite authorized teachers. Enter API keys in password inputs per session, or add keys as root settings in Streamlit Secrets, never in the repo.
+Original mode uses the existing provisional Random Forest model; Universal mode uses Gemini and an approved rubric. Both require teacher verification. Upload student Excel and assignment documents at runtime. Offline demo is excluded. Download graded reports and verified training labels; hosted disk changes are not durable backups. No live API testing or deployment is performed by this package.
