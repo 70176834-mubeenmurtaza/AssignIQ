@@ -1,0 +1,8 @@
+Task A1 - Clean the daily readings
+Discard missing values and negative readings. Keep zero as a valid reading.
+
+Task A2 - Summarize the readings
+Calculate the mean of the valid readings. Return None for an empty list.
+
+Task A3 - Check the result
+Show the cleaned list and the mean for [12, None, -1, 0, 18]. Include a check for the empty list.
